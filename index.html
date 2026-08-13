@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vigi Pharma — Bénin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0E1A2B; --panel:#132A45; --panel-2:#1B3557;
+    --cream:#EFEDE4; --amber:#F2B134; --green:#2E8B57; --green-deep:#1F6B41;
+    --red:#D6483F; --line:rgba(239,237,228,0.14); --muted:rgba(239,237,228,0.62);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:
+      radial-gradient(1200px 600px at 85% -10%, rgba(46,139,87,0.18), transparent 60%),
+      radial-gradient(900px 500px at -10% 10%, rgba(242,177,52,0.10), transparent 55%),
+      var(--ink);
+    color:var(--cream); font-family:'Inter',sans-serif; min-height:100vh; -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;}
+  .wrap{max-width:920px;margin:0 auto;padding:28px 20px 80px;}
+  header{display:flex;align-items:center;justify-content:space-between;margin-bottom:36px;flex-wrap:wrap;gap:14px;}
+  .brand{display:flex;align-items:center;gap:12px;}
+  .cross{width:34px;height:34px;border-radius:9px;background:linear-gradient(160deg, var(--green) 0%, var(--green-deep) 100%);position:relative;flex:none;box-shadow:0 4px 14px rgba(46,139,87,0.35);}
+  .cross::before,.cross::after{content:"";position:absolute;background:var(--cream);border-radius:2px;}
+  .cross::before{left:14px;right:14px;top:8px;bottom:8px;width:6px;margin:auto;}
+  .cross::after{top:14px;bottom:14px;left:8px;right:8px;height:6px;margin:auto;}
+  .brand-name{font-family:'Fraunces',serif;font-weight:600;font-size:1.05rem;letter-spacing:0.01em;}
+  .brand-sub{font-size:0.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.14em;margin-top:1px;}
+  .clock{font-family:'JetBrains Mono',monospace;font-size:0.82rem;color:var(--muted);text-align:right;line-height:1.5;}
+  .clock b{color:var(--amber);font-weight:700;}
+  .hero{margin-bottom:34px;}
+  .eyebrow{font-family:'JetBrains Mono',monospace;font-size:0.72rem;letter-spacing:0.16em;text-transform:uppercase;color:var(--green);margin-bottom:14px;display:flex;align-items:center;gap:8px;}
+  .eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px rgba(46,139,87,0.2);}
+  h1{font-family:'Fraunces',serif;font-weight:600;font-size:clamp(1.9rem,4.4vw,2.9rem);line-height:1.12;margin:0 0 14px;max-width:18ch;}
+  h1 em{font-style:italic;color:var(--amber);}
+  .hero p{color:var(--muted);max-width:56ch;line-height:1.6;font-size:0.98rem;margin:0;}
+  .source-note{margin-top:16px;font-size:0.8rem;color:var(--muted);background:rgba(255,255,255,0.03);border:1px solid var(--line);border-radius:10px;padding:10px 14px;max-width:60ch;}
+  .source-note a{color:var(--amber);text-decoration:none;border-bottom:1px solid rgba(242,177,52,0.4);}
+
+  .search-row{display:flex;gap:10px;margin-top:26px;flex-wrap:wrap;}
+  select,input[type=text],input[type=tel]{
+    appearance:none;-webkit-appearance:none;background:var(--panel);color:var(--cream);
+    border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:0.95rem;font-family:'Inter',sans-serif;
+  }
+  select{padding-right:40px;cursor:pointer;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23EFEDE4' stroke-width='2'><path d='M6 9l6 6 6-6'/></svg>");
+    background-repeat:no-repeat;background-position:right 14px center;background-size:16px;}
+  .search-row select{flex:1;min-width:220px;}
+  select:focus-visible, button:focus-visible, input:focus-visible{outline:2px solid var(--amber);outline-offset:2px;}
+  .btn-primary{background:var(--amber);color:#1B1204;border:none;border-radius:12px;padding:14px 22px;font-weight:700;font-size:0.95rem;cursor:pointer;font-family:'Inter',sans-serif;transition:transform .15s ease, box-shadow .15s ease;}
+  .btn-primary:hover{transform:translateY(-1px);box-shadow:0 8px 20px rgba(242,177,52,0.25);}
+  .btn-ghost{background:transparent;border:1px solid var(--line);color:var(--muted);border-radius:12px;padding:12px 18px;font-size:0.85rem;cursor:pointer;font-family:'Inter',sans-serif;}
+  .btn-ghost:hover{border-color:rgba(239,237,228,0.35);color:var(--cream);}
+
+  .card{background:linear-gradient(180deg, var(--panel) 0%, var(--panel-2) 100%);border:1px solid var(--line);border-radius:20px;padding:26px;margin-top:26px;display:none;}
+  .card.show{display:block;}
+  .card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;}
+  .status-pill{display:inline-flex;align-items:center;gap:7px;background:rgba(46,139,87,0.16);color:#7FD7A6;border:1px solid rgba(46,139,87,0.4);padding:5px 12px;border-radius:999px;font-size:0.74rem;font-weight:600;text-transform:uppercase;letter-spacing:0.08em;font-family:'JetBrains Mono',monospace;}
+  .status-pill.empty{background:rgba(214,72,63,0.12);color:#F0958D;border-color:rgba(214,72,63,0.4);}
+  .status-pill .dot{width:6px;height:6px;border-radius:50%;background:currentColor;}
+  .pharm-name{font-family:'Fraunces',serif;font-size:1.5rem;font-weight:600;margin:14px 0 4px;}
+  .pharm-addr{color:var(--muted);font-size:0.92rem;margin:0 0 18px;}
+  .meta-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:20px;}
+  .meta-item{background:rgba(255,255,255,0.03);border:1px solid var(--line);border-radius:12px;padding:12px 14px;}
+  .meta-label{font-size:0.68rem;text-transform:uppercase;letter-spacing:0.1em;color:var(--muted);margin-bottom:4px;}
+  .meta-val{font-family:'JetBrains Mono',monospace;font-size:0.92rem;}
+  .actions{display:flex;gap:10px;flex-wrap:wrap;}
+  .btn-line{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:rgba(255,255,255,0.03);color:var(--cream);border-radius:12px;padding:12px 18px;font-weight:600;font-size:0.9rem;text-decoration:none;cursor:pointer;font-family:'Inter',sans-serif;transition:border-color .15s ease, background .15s ease;}
+  .btn-line:hover{border-color:rgba(239,237,228,0.35);background:rgba(255,255,255,0.06);}
+  .btn-line[disabled]{opacity:0.4;cursor:not-allowed;pointer-events:none;}
+
+  .ring-section{display:flex;gap:22px;align-items:center;margin-top:26px;padding-top:22px;border-top:1px solid var(--line);flex-wrap:wrap;}
+  .ring-caption{flex:1;min-width:200px;}
+  .ring-caption h3{font-family:'Fraunces',serif;font-weight:600;font-size:1rem;margin:0 0 6px;}
+  .ring-caption p{color:var(--muted);font-size:0.86rem;line-height:1.55;margin:0;max-width:36ch;}
+
+  .rotation{margin-top:30px;}
+  .rotation h3{font-family:'Fraunces',serif;font-weight:600;font-size:1.05rem;margin:0 0 4px;}
+  .rotation .week-range{font-size:0.76rem;color:var(--muted);font-family:'JetBrains Mono',monospace;margin-bottom:14px;display:block;}
+  .rot-row{display:grid;grid-template-columns:34px 1fr auto;gap:14px;align-items:center;padding:13px 4px;border-bottom:1px solid var(--line);font-size:0.9rem;}
+  .rot-row:last-child{border-bottom:none;}
+  .rot-num{font-family:'JetBrains Mono',monospace;color:var(--muted);font-size:0.8rem;}
+  .rot-empty{color:var(--muted);font-style:italic;font-size:0.85rem;}
+  .rot-day{color:var(--muted);font-size:0.78rem;font-family:'JetBrains Mono',monospace;}
+  .rot-row.today{color:var(--amber);}
+
+  .hint{color:var(--muted);font-size:0.85rem;margin-top:10px;}
+
+  /* admin panel */
+  .admin{margin-top:40px;border:1px dashed rgba(242,177,52,0.35);border-radius:18px;padding:22px;background:rgba(242,177,52,0.03);}
+  .admin-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;}
+  .admin-head h3{font-family:'Fraunces',serif;font-weight:600;font-size:1.05rem;margin:0;}
+  .admin-tag{font-family:'JetBrains Mono',monospace;font-size:0.68rem;color:var(--amber);background:rgba(242,177,52,0.1);border:1px solid rgba(242,177,52,0.3);padding:3px 9px;border-radius:6px;}
+  .admin-body{margin-top:16px;display:none;}
+  .admin-body.open{display:block;}
+  .admin-desc{color:var(--muted);font-size:0.85rem;line-height:1.6;margin:0 0 18px;max-width:64ch;}
+  .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px;}
+  .form-grid label{display:block;font-size:0.72rem;text-transform:uppercase;letter-spacing:0.08em;color:var(--muted);margin-bottom:6px;}
+  .form-grid select, .form-grid input{width:100%;}
+  .full{grid-column:1/-1;}
+  .admin-msg{font-size:0.82rem;margin-top:10px;font-family:'JetBrains Mono',monospace;}
+  .admin-msg.ok{color:#7FD7A6;}
+  .admin-msg.err{color:#F0958D;}
+
+  footer{margin-top:56px;padding-top:22px;border-top:1px solid var(--line);}
+  footer p{color:var(--muted);font-size:0.8rem;line-height:1.6;max-width:60ch;margin:0 0 6px;}
+  footer .tag{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:0.7rem;color:var(--amber);background:rgba(242,177,52,0.1);border:1px solid rgba(242,177,52,0.3);padding:3px 9px;border-radius:6px;margin-bottom:12px;}
+  @media (max-width:560px){.form-grid{grid-template-columns:1fr;}}
+  @media (prefers-reduced-motion: reduce){*{transition:none !important;}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="brand">
+      <div class="cross" aria-hidden="true"></div>
+      <div>
+        <div class="brand-name">Vigi Pharma</div>
+        <div class="brand-sub">Bénin</div>
+      </div>
+    </div>
+    <div class="clock" id="clockBox">--:--<br><span id="dateBox"></span></div>
+  </header>
+
+  <section class="hero">
+    <div class="eyebrow"><span class="dot"></span> Service de garde 24h/24</div>
+    <h1>À 3h du matin, <em>une</em> pharmacie est toujours ouverte.</h1>
+    <p>Trouvez la pharmacie de garde de votre région, avec son adresse et son numéro — sans faire le tour de la ville la nuit.</p>
+    <div class="source-note">
+      Données officielles publiées chaque semaine par l'<a href="https://onpb.bj/category/tour-de-garde/" target="_blank" rel="noopener">Ordre National des Pharmaciens du Bénin (ONPB)</a>. Le site de l'ONPB ne permet pas la récupération automatique — les informations ci-dessous sont donc saisies manuellement chaque semaine à partir de leur publication. Voir la note en bas de page.
+    </div>
+
+    <div class="search-row">
+      <select id="regionSelect" aria-label="Choisir une région">
+        <option value="">Choisir votre région…</option>
+      </select>
+      <button class="btn-primary" id="searchBtn">Voir la pharmacie de garde</button>
+    </div>
+    <p class="hint" id="hint">Sélectionnez votre région pour voir la pharmacie de garde de la semaine.</p>
+  </section>
+
+  <div class="card" id="resultCard">
+    <div class="card-top">
+      <span class="status-pill" id="statusPill"><span class="dot"></span> De garde aujourd'hui</span>
+    </div>
+    <div class="pharm-name" id="pName">—</div>
+    <p class="pharm-addr" id="pAddr">—</p>
+
+    <div class="meta-grid">
+      <div class="meta-item">
+        <div class="meta-label">Téléphone</div>
+        <div class="meta-val" id="pPhone">—</div>
+      </div>
+      <div class="meta-item">
+        <div class="meta-label">Période de garde</div>
+        <div class="meta-val">08h00 — 08h00</div>
+      </div>
+    </div>
+
+    <div class="actions">
+      <a class="btn-line" id="callLink" href="#">📞 Appeler</a>
+      <a class="btn-line" id="mapLink" href="#" target="_blank" rel="noopener">📍 Itinéraire</a>
+    </div>
+
+    <div class="ring-section">
+      <svg id="ringSvg" width="104" height="104" viewBox="0 0 104 104" aria-hidden="true">
+        <circle cx="52" cy="52" r="44" fill="none" stroke="rgba(239,237,228,0.12)" stroke-width="10"/>
+        <circle id="ringProgress" cx="52" cy="52" r="44" fill="none" stroke="#F2B134" stroke-width="10" stroke-linecap="round" transform="rotate(-90 52 52)"/>
+        <text id="ringText" x="52" y="57" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" fill="#EFEDE4" font-weight="700">--%</text>
+      </svg>
+      <div class="ring-caption">
+        <h3>Cycle de garde en cours</h3>
+        <p>La garde tourne sur 24h, de 8h à 8h le lendemain. L'anneau indique le temps restant avant le relais avec la pharmacie suivante.</p>
+      </div>
+    </div>
+
+    <div class="rotation">
+      <h3>Programme de la semaine</h3>
+      <span class="week-range" id="weekRange">—</span>
+      <div id="rotationList"></div>
+    </div>
+  </div>
+
+  <!-- ADMIN PANEL -->
+  <div class="admin">
+    <div class="admin-head">
+      <h3>Mise à jour hebdomadaire</h3>
+      <span class="admin-tag">ADMIN</span>
+    </div>
+    <button class="btn-ghost" id="toggleAdmin" style="margin-top:14px;">Ouvrir le panneau de saisie</button>
+
+    <!-- password gate: shown until unlocked -->
+    <div class="admin-body" id="gateBody">
+      <p class="admin-desc" id="gateDesc">Chargement…</p>
+      <div class="form-grid">
+        <div class="full">
+          <label for="gatePass">Mot de passe administrateur</label>
+          <input type="password" id="gatePass" placeholder="••••••••" autocomplete="new-password">
+        </div>
+        <div class="full" id="gateConfirmWrap" style="display:none;">
+          <label for="gatePassConfirm">Confirmer le mot de passe</label>
+          <input type="password" id="gatePassConfirm" placeholder="••••••••" autocomplete="new-password">
+        </div>
+      </div>
+      <button class="btn-primary" id="gateSubmit">Déverrouiller</button>
+      <div class="admin-msg" id="gateMsg"></div>
+    </div>
+
+    <div class="admin-body" id="adminBody">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+        <p class="admin-desc" style="margin:0;">
+          Chaque semaine, copiez le programme publié sur
+          <a href="https://onpb.bj/category/tour-de-garde/" target="_blank" rel="noopener" style="color:var(--amber);">onpb.bj → Tour de garde</a>
+          et saisissez-le ici, une pharmacie à la fois. Les données sont partagées avec tous les visiteurs de cette page.
+        </p>
+        <button class="btn-ghost" id="lockBtn" style="white-space:nowrap;">🔒 Verrouiller</button>
+      </div>
+      <div class="form-grid">
+        <div>
+          <label for="admRegion">Région</label>
+          <select id="admRegion"></select>
+        </div>
+        <div>
+          <label for="admDay">Jour</label>
+          <select id="admDay">
+            <option value="0">Lundi</option>
+            <option value="1">Mardi</option>
+            <option value="2">Mercredi</option>
+            <option value="3">Jeudi</option>
+            <option value="4">Vendredi</option>
+            <option value="5">Samedi</option>
+            <option value="6">Dimanche</option>
+          </select>
+        </div>
+        <div class="full">
+          <label for="admName">Nom de la pharmacie</label>
+          <input type="text" id="admName" placeholder="Ex. Pharmacie du Lac">
+        </div>
+        <div class="full">
+          <label for="admAddr">Adresse</label>
+          <input type="text" id="admAddr" placeholder="Ex. Boulevard Steinmetz, face marché Ganhi">
+        </div>
+        <div>
+          <label for="admPhone">Téléphone</label>
+          <input type="tel" id="admPhone" placeholder="+229 21 31 22 45">
+        </div>
+      </div>
+      <button class="btn-primary" id="admSave">Enregistrer pour cette semaine</button>
+      <div class="admin-msg" id="admMsg"></div>
+    </div>
+  </div>
+
+  <footer>
+    <span class="tag">MVP — saisie manuelle, source ONPB</span>
+    <p>L'Ordre National des Pharmaciens du Bénin (onpb.bj) publie officiellement le programme de garde par région chaque semaine, mais son site bloque la récupération automatique des données. Cette version MVP contourne la limite par une saisie manuelle hebdomadaire, protégée par mot de passe — c'est la même approche que celle utilisée par les initiatives existantes de partage par WhatsApp.</p>
+    <p>L'authentification admin est désormais gérée par un vrai serveur : le mot de passe est vérifié côté backend contre un hash bcrypt, jamais dans le navigateur. Étapes suivantes pour une vraie mise à l'échelle : obtenir un accès de données direct auprès de l'ONPB (export ou API), et proposer une version SMS/USSD pour les zones à faible connectivité.</p>
+    <p style="margin-top:14px;color:var(--muted);font-size:0.78rem;">Développé par ASSOU Kuami Augustin Aubin.</p>
+  </footer>
+</div>
+
+<script>
+  const REGIONS = ["Littoral","Atlantique","Ouémé/Plateau","Zou/Collines/Mono/Couffo","Atacora/Donga/Borgou/Alibori"];
+  const DAY_LABELS = ["Lundi","Mardi","Mercredi","Jeudi","Vendredi","Samedi","Dimanche"];
+  const DAY_NAMES_FULL = ["dimanche","lundi","mardi","mercredi","jeudi","vendredi","samedi"];
+  const MONTH_NAMES = ["janv.","févr.","mars","avr.","mai","juin","juil.","août","sept.","oct.","nov.","déc."];
+
+  function beninNow(){
+    const now = new Date();
+    const utc = now.getTime() + now.getTimezoneOffset()*60000;
+    return new Date(utc + 3600000);
+  }
+
+  // Monday-based week start, matching ONPB's "DU lundi AU dimanche" format
+  function weekStart(d){
+    const date = new Date(d);
+    const day = date.getDay(); // 0 = Sunday
+    const diff = (day === 0 ? -6 : 1 - day);
+    date.setDate(date.getDate() + diff);
+    date.setHours(0,0,0,0);
+    return date;
+  }
+  function isoDate(d){
+    return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+  }
+  // Same-origin by default. If you deploy the frontend separately from the
+  // backend, set this to your API's full URL, e.g. "https://your-api.onrender.com".
+  const API_BASE = '';
+
+  function populateSelects(){
+    const sel = document.getElementById('regionSelect');
+    const admSel = document.getElementById('admRegion');
+    REGIONS.forEach(r=>{
+      const o1 = document.createElement('option'); o1.value=r; o1.textContent=r; sel.appendChild(o1);
+      const o2 = document.createElement('option'); o2.value=r; o2.textContent=r; admSel.appendChild(o2);
+    });
+  }
+
+  function updateClock(){
+    const n = beninNow();
+    const hh = String(n.getHours()).padStart(2,'0');
+    const mm = String(n.getMinutes()).padStart(2,'0');
+    document.getElementById('clockBox').innerHTML =
+      `<b>${hh}:${mm}</b><br><span id="dateBox">${DAY_NAMES_FULL[n.getDay()]} ${n.getDate()} ${MONTH_NAMES[n.getMonth()]}</span>`;
+  }
+
+  function ringProgressFor(n){
+    let hoursSince8 = n.getHours() - 8 + n.getMinutes()/60;
+    if(hoursSince8 < 0) hoursSince8 += 24;
+    const remaining = 1 - hoursSince8/24;
+    const circumference = 2*Math.PI*44;
+    const offset = circumference*(1-remaining);
+    document.getElementById('ringProgress').style.strokeDasharray = circumference;
+    document.getElementById('ringProgress').style.strokeDashoffset = offset;
+    document.getElementById('ringText').textContent = Math.round(remaining*100)+"%";
+  }
+
+  async function loadWeekData(region, wkStart){
+    try{
+      const res = await fetch(`${API_BASE}/api/garde/${encodeURIComponent(region)}/${isoDate(wkStart)}`);
+      if(!res.ok) return {};
+      return await res.json();
+    }catch(e){
+      return {};
+    }
+  }
+
+  async function saveEntry(region, wkStart, dayIdx, entry){
+    const res = await fetch(`${API_BASE}/api/garde`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${adminToken}`,
+      },
+      body: JSON.stringify({ region, weekStart: isoDate(wkStart), dayIdx, entry }),
+    });
+    if(!res.ok){
+      const body = await res.json().catch(()=>({}));
+      throw new Error(body.error || 'Échec de l\'enregistrement.');
+    }
+    return res.json();
+  }
+
+  async function showResult(region){
+    const n = beninNow();
+    const wkStart = weekStart(n);
+    const data = await loadWeekData(region, wkStart);
+
+    const todayIdx = (n.getDay() === 0) ? 6 : n.getDay()-1; // Monday=0..Sunday=6
+    const today = data[todayIdx];
+
+    const pill = document.getElementById('statusPill');
+    if(today && today.name){
+      pill.classList.remove('empty');
+      pill.innerHTML = '<span class="dot"></span> De garde aujourd\'hui';
+      document.getElementById('pName').textContent = today.name;
+      document.getElementById('pAddr').textContent = `${today.addr || 'Adresse non renseignée'} — ${region}`;
+      document.getElementById('pPhone').textContent = today.phone || '—';
+      const callLink = document.getElementById('callLink');
+      const mapLink = document.getElementById('mapLink');
+      if(today.phone){
+        callLink.href = `tel:${today.phone.replace(/\\s/g,'')}`;
+        callLink.removeAttribute('disabled');
+      } else {
+        callLink.removeAttribute('href');
+        callLink.setAttribute('disabled','true');
+      }
+      mapLink.href = `https://www.google.com/maps/search/${encodeURIComponent(today.name + ' ' + region + ' Bénin')}`;
+    } else {
+      pill.classList.add('empty');
+      pill.innerHTML = '<span class="dot"></span> Pas encore renseigné';
+      document.getElementById('pName').textContent = 'Aucune donnée pour aujourd\'hui';
+      document.getElementById('pAddr').textContent = `Ajoutez-la via le panneau admin ci-dessous, pour ${region}.`;
+      document.getElementById('pPhone').textContent = '—';
+      document.getElementById('callLink').setAttribute('disabled','true');
+      document.getElementById('mapLink').setAttribute('disabled','true');
+    }
+
+    ringProgressFor(n);
+
+    const wkEnd = new Date(wkStart); wkEnd.setDate(wkEnd.getDate()+6);
+    document.getElementById('weekRange').textContent =
+      `Du ${wkStart.getDate()} ${MONTH_NAMES[wkStart.getMonth()]} au ${wkEnd.getDate()} ${MONTH_NAMES[wkEnd.getMonth()]}`;
+
+    const rotWrap = document.getElementById('rotationList');
+    rotWrap.innerHTML = '';
+    for(let i=0;i<7;i++){
+      const d = new Date(wkStart); d.setDate(d.getDate()+i);
+      const entry = data[i];
+      const row = document.createElement('div');
+      row.className = 'rot-row' + (i===todayIdx ? ' today' : '');
+      row.innerHTML = `
+        <span class="rot-num">${String(i+1).padStart(2,'0')}</span>
+        <span>${entry && entry.name ? entry.name + (i===todayIdx ? ' <span style="opacity:.6">(aujourd\'hui)</span>' : '') : '<span class="rot-empty">Non renseigné</span>'}</span>
+        <span class="rot-day">${DAY_LABELS[i].slice(0,3)} ${d.getDate()} ${MONTH_NAMES[d.getMonth()]}</span>
+      `;
+      rotWrap.appendChild(row);
+    }
+
+    document.getElementById('resultCard').classList.add('show');
+    document.getElementById('hint').textContent = `Programme de garde — ${region}.`;
+  }
+
+  document.getElementById('searchBtn').addEventListener('click', ()=>{
+    const region = document.getElementById('regionSelect').value;
+    if(!region){
+      document.getElementById('hint').textContent = 'Veuillez d\'abord choisir une région.';
+      return;
+    }
+    showResult(region);
+  });
+  document.getElementById('regionSelect').addEventListener('change', (e)=>{
+    if(e.target.value) showResult(e.target.value);
+  });
+
+  // ---- Admin login (real server-side auth) --------------------------
+  // Token lives in localStorage so you stay logged in across reloads on
+  // your own device. It is a JWT issued by the server after checking your
+  // password against the bcrypt hash stored in the server's .env — the
+  // password itself never touches the browser's storage.
+  let adminToken = localStorage.getItem('admin_token') || null;
+  let adminUnlocked = false;
+
+  async function verifyToken(){
+    if(!adminToken) return false;
+    // A lightweight check: try a harmless authenticated request shape by
+    // decoding the JWT expiry client-side (not a security check, just UX).
+    try{
+      const payload = JSON.parse(atob(adminToken.split('.')[1]));
+      if(payload.exp && Date.now()/1000 > payload.exp){
+        localStorage.removeItem('admin_token');
+        adminToken = null;
+        return false;
+      }
+      return true;
+    }catch(e){ return false; }
+  }
+
+  function renderGate(){
+    const desc = document.getElementById('gateDesc');
+    const confirmWrap = document.getElementById('gateConfirmWrap');
+    const submitBtn = document.getElementById('gateSubmit');
+    desc.textContent = "Entrez votre mot de passe administrateur (celui défini côté serveur via npm run hash) pour modifier le programme de garde.";
+    confirmWrap.style.display = 'none';
+    submitBtn.textContent = 'Se connecter';
+  }
+
+  document.getElementById('gateSubmit').addEventListener('click', async ()=>{
+    const pass = document.getElementById('gatePass').value;
+    const msg = document.getElementById('gateMsg');
+    if(!pass){
+      msg.textContent = 'Entrez votre mot de passe.';
+      msg.className = 'admin-msg err';
+      return;
+    }
+    try{
+      const res = await fetch(`${API_BASE}/api/login`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ password: pass }),
+      });
+      const body = await res.json();
+      if(!res.ok){
+        msg.textContent = body.error || 'Connexion refusée.';
+        msg.className = 'admin-msg err';
+        return;
+      }
+      adminToken = body.token;
+      localStorage.setItem('admin_token', adminToken);
+      adminUnlocked = true;
+      unlockAdmin();
+    }catch(e){
+      msg.textContent = "Impossible de joindre le serveur. Vérifiez qu'il tourne bien.";
+      msg.className = 'admin-msg err';
+    }
+  });
+
+  function unlockAdmin(){
+    document.getElementById('gateBody').classList.remove('open');
+    document.getElementById('adminBody').classList.add('open');
+    document.getElementById('gatePass').value = '';
+    const c = document.getElementById('gatePassConfirm'); if(c) c.value='';
+    document.getElementById('gateMsg').textContent = '';
+    document.getElementById('toggleAdmin').textContent = 'Fermer le panneau de saisie';
+  }
+
+  document.getElementById('lockBtn').addEventListener('click', ()=>{
+    adminUnlocked = false;
+    adminToken = null;
+    localStorage.removeItem('admin_token');
+    document.getElementById('adminBody').classList.remove('open');
+    document.getElementById('gateBody').classList.remove('open');
+    document.getElementById('toggleAdmin').textContent = 'Ouvrir le panneau de saisie';
+  });
+
+  // admin panel toggle
+  document.getElementById('toggleAdmin').addEventListener('click', async (e)=>{
+    if(adminUnlocked || await verifyToken()){
+      adminUnlocked = true;
+      unlockAdmin();
+      return;
+    }
+    const gate = document.getElementById('gateBody');
+    gate.classList.toggle('open');
+    if(gate.classList.contains('open')){
+      renderGate();
+      e.target.textContent = 'Fermer';
+    } else {
+      e.target.textContent = 'Ouvrir le panneau de saisie';
+    }
+  });
+
+  document.getElementById('admSave').addEventListener('click', async ()=>{
+    if(!adminUnlocked){
+      document.getElementById('admMsg').textContent = 'Session verrouillée. Rouvrez le panneau et entrez le mot de passe.';
+      document.getElementById('admMsg').className = 'admin-msg err';
+      return;
+    }
+    const region = document.getElementById('admRegion').value;
+    const dayIdx = parseInt(document.getElementById('admDay').value,10);
+    const name = document.getElementById('admName').value.trim();
+    const addr = document.getElementById('admAddr').value.trim();
+    const phone = document.getElementById('admPhone').value.trim();
+    const msg = document.getElementById('admMsg');
+
+    if(!region || !name){
+      msg.textContent = 'Région et nom de la pharmacie sont requis.';
+      msg.className = 'admin-msg err';
+      return;
+    }
+    try{
+      const n = beninNow();
+      const wkStart = weekStart(n);
+      await saveEntry(region, wkStart, dayIdx, {name, addr, phone});
+      msg.textContent = `Enregistré : ${name} — ${DAY_LABELS[dayIdx]} (${region}).`;
+      msg.className = 'admin-msg ok';
+      document.getElementById('admName').value='';
+      document.getElementById('admAddr').value='';
+      document.getElementById('admPhone').value='';
+      // refresh view if same region currently displayed
+      if(document.getElementById('regionSelect').value === region){
+        showResult(region);
+      }
+    }catch(err){
+      msg.textContent = err.message || 'Erreur d\'enregistrement. Réessayez.';
+      msg.className = 'admin-msg err';
+      if(String(err.message).match(/authentifi|expirée|invalide/i)){
+        adminUnlocked = false;
+        adminToken = null;
+        localStorage.removeItem('admin_token');
+        document.getElementById('adminBody').classList.remove('open');
+      }
+    }
+  });
+
+  populateSelects();
+  updateClock();
+  setInterval(updateClock, 15000);
+</script>
+</body>
+</html>
