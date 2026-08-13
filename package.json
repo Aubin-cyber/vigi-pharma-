@@ -1,0 +1,16 @@
+{
+  "name": "vigi-pharma",
+  "version": "1.0.0",
+  "description": "Vigi Pharma - MVP pharmacie de garde au Bénin, avec backend d'authentification admin",
+  "main": "server.js",
+  "author": "ASSOU Kuami Augustin Aubin",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "jsonwebtoken": "^9.0.2"
+  }
+}
